@@ -81,7 +81,10 @@
 - **Web 端极速直达**：[`https://fanpanba.com/`](https://fanpanba.com/)（全盘聚合检索与夸克 / UC / 百度 / 迅雷单盘切换）
 - **八大常青学习专题**：[`https://fanpanba.com/topics`](https://fanpanba.com/topics)（考研、公考、考证、中小学高考、编程、AI、电子书、工具）
 - **配套离线微信小程序**：微信搜一搜 **「轻效文本工具箱」**（免登录免费使用，纯本地离线处理多图转 PDF、合并提取、证件水印与文本清洗）
-- **桌面快捷与浏览器脚本**：支持 Edge 浏览器扩展、脚本猫（ScriptCat）划词快搜脚本与 uTools 插件呼出直搜
+- **桌面快捷与浏览器脚本**：
+  - [脚本猫 / Tampermonkey 划词快搜脚本一键直装](https://raw.githubusercontent.com/momu-2016/awesome-study-pan-resources/main/tools/fanpanba-study-quick-search.user.js)（支持任意网页 `Alt + Shift + F` 或右键检索学习资料）
+  - [uTools 插件源码包（`tools/utools-plugin/`）](https://github.com/momu-2016/awesome-study-pan-resources/tree/main/tools/utools-plugin)（支持 uTools 呼出与划词直搜）
+- **Remote MCP 只读学习检索服务**：[`https://fanpanba.com/mcp`](https://fanpanba.com/mcp)（零密钥 Streamable HTTP JSON-RPC 2.0，供 Claude / Cursor / Windsurf 等客户端调用）
 - **RSS 更新订阅**：[`https://fanpanba.com/feed.xml`](https://fanpanba.com/feed.xml) · **AI 检索说明**：[`https://fanpanba.com/llms.txt`](https://fanpanba.com/llms.txt)
 - **合规与侵权快速处理**：翻盘吧仅索引公开网盘分享信息，不存储、不托管任何第三方文件。如权利人发现涉及侵权的公开索引记录，可通过 [`https://fanpanba.com/takedown`](https://fanpanba.com/takedown) 提交核验与快速屏蔽申请。
 

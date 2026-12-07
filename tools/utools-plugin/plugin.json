@@ -1,0 +1,38 @@
+{
+  "pluginName": "翻盘吧 · 学习资料快搜",
+  "version": "1.0.0",
+  "description": "免注册一键检索考研、公考、考证、K12、编程、AI 学习、电子书与办公效率公开网盘资料，支持夸克 / UC / 百度 / 迅雷分盘直达。",
+  "author": "FanPanBa",
+  "homepage": "https://fanpanba.com",
+  "main": "index.html",
+  "preload": "preload.js",
+  "logo": "logo.png",
+  "platform": ["win32", "darwin", "linux"],
+  "features": [
+    {
+      "code": "fanpanba_search",
+      "explain": "检索公开学习与备考资料（考研/公考/编程/电子书/工具）",
+      "cmds": [
+        "翻盘吧",
+        "网盘搜索",
+        "学习资料",
+        "考研资料",
+        "公考资料",
+        "电子书搜索",
+        "夸克网盘"
+      ]
+    },
+    {
+      "code": "fanpanba_quick_lookup",
+      "explain": "用翻盘吧检索选中的学习关键词",
+      "cmds": [
+        {
+          "type": "over",
+          "label": "用翻盘吧检索学习资料",
+          "minLength": 2,
+          "maxLength": 40
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>翻盘吧 · 学习资料快搜</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="brand-row">
+        <div class="brand-title-wrap">
+          <img class="brand-logo" src="logo.png" alt="翻盘吧" width="32" height="32" />
+          <div>
+            <h1 class="brand-title">翻盘吧 · 学习资料快搜</h1>
+            <p class="brand-sub">多网盘公开学习资料聚合检索，自动过滤失效链接</p>
+          </div>
+        </div>
+        <button id="open-home-btn" type="button" class="ghost-btn">打开官网首页</button>
+      </header>
+
+      <section class="search-panel">
+        <form id="search-form" class="search-form">
+          <input
+            id="search-input"
+            type="text"
+            class="search-input"
+            placeholder="输入考研、公考、Python、人工智能、电子书等关键词..."
+            maxlength="80"
+            autocomplete="off"
+          />
+          <button type="submit" class="primary-btn">回车检索</button>
+        </form>
+
+        <div class="pan-row" role="group" aria-label="按网盘筛选">
+          <button type="button" class="pan-chip is-active" data-pan="all">全部网盘</button>
+          <button type="button" class="pan-chip" data-pan="quark">夸克网盘</button>
+          <button type="button" class="pan-chip" data-pan="uc">UC 网盘</button>
+          <button type="button" class="pan-chip" data-pan="baidu">百度网盘</button>
+          <button type="button" class="pan-chip" data-pan="xunlei">迅雷云盘</button>
+        </div>
+      </section>
+
+      <section class="topics-panel">
+        <div class="section-head">
+          <h2 class="section-title">八大常青学习专题</h2>
+          <button id="open-topics-btn" type="button" class="text-link-btn">查看专题广场</button>
+        </div>
+        <div id="topics-grid" class="topics-grid"></div>
+      </section>
+
+      <footer class="footer-row">
+        <span>本地输入仅用于跳转公开检索页，不记录任何个人数据</span>
+        <div class="footer-links">
+          <button id="open-about-btn" type="button" class="text-link-btn">使用说明</button>
+          <button id="open-takedown-btn" type="button" class="text-link-btn">版权下架</button>
+        </div>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
