@@ -39,16 +39,18 @@ jobs:
             echo "No README changes to commit."
           fi
 
-      - name: Mirror to Gitee (when GITEE_PUSH_URL secret is configured)
-        if: ${{ secrets.GITEE_PUSH_URL != '' }}
+      - name: Mirror to Gitee & GitCode (when secrets are configured)
         env:
           GITEE_PUSH_URL: ${{ secrets.GITEE_PUSH_URL }}
-        run: |
-          git push --force "$GITEE_PUSH_URL" HEAD:main
-
-      - name: Mirror to GitCode (when GITCODE_PUSH_URL secret is configured)
-        if: ${{ secrets.GITCODE_PUSH_URL != '' }}
-        env:
           GITCODE_PUSH_URL: ${{ secrets.GITCODE_PUSH_URL }}
         run: |
-          git push --force "$GITCODE_PUSH_URL" HEAD:main
+          if [ -n "$GITEE_PUSH_URL" ]; then
+            git push --force "$GITEE_PUSH_URL" HEAD:main
+          else
+            echo "GITEE_PUSH_URL not set; skipping Gitee mirror."
+          fi
+          if [ -n "$GITCODE_PUSH_URL" ]; then
+            git push --force "$GITCODE_PUSH_URL" HEAD:main
+          else
+            echo "GITCODE_PUSH_URL not set; skipping GitCode mirror."
+          fi
