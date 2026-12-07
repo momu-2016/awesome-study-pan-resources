@@ -79,9 +79,34 @@
 ## 5. 订阅、规范与版权声明
 
 - **RSS 更新订阅**：[`https://fanpanba.com/feed.xml`](https://fanpanba.com/feed.xml)
+- **远程 MCP 只读接口**：[`https://fanpanba.com/mcp`](https://fanpanba.com/mcp)（支持 Claude / Cursor / Windsurf 等 MCP 客户端接入只读学习资源检索与专题目录）
+- **Telegram 学习助手与自动更新频道**：[@fanpanba_study_bot](https://t.me/fanpanba_study_bot)（支持私聊 `/s 关键词` 与任意聊天内联搜词）
 - **AI / LLM 站点索引说明**：[`https://fanpanba.com/llms.txt`](https://fanpanba.com/llms.txt)
 - **英文简介页（English Overview）**：[`https://fanpanba.com/en`](https://fanpanba.com/en)
 - **合规与侵权快速处理**：翻盘吧仅索引公开网盘分享信息，不存储、不托管任何第三方文件。如权利人发现涉及侵权的公开索引记录，可通过 [`https://fanpanba.com/takedown`](https://fanpanba.com/takedown) 提交核验与快速屏蔽申请。
+
+---
+
+## 6. 每日自动同步更新（GitHub Actions）
+
+<!-- DAILY-FEED:START -->
+> 最近自动同步日期：**2026-12-07（UTC+8）** · 数据源：[`fanpanba.com/feed.xml`](https://fanpanba.com/feed.xml)
+
+| 更新日期 | 近期验活合集与高频学习词入口 |
+| :--- | :--- |
+| 2026-12-07 | [2026-12-07 高频学习备考资料清单](https://fanpanba.com/c/99b1c3742a) |
+| 2026-12-07 | [2026考研真题与公共课复习资料精选](https://fanpanba.com/c/877b5869ec) |
+| 2026-12-06 | [豆瓣高分社科历史与人物传记电子书单](https://fanpanba.com/c/189eb46bfb) |
+| 2026-12-06 | [经管商业投资与心理学经典书单](https://fanpanba.com/c/c935625912) |
+| 2026-12-06 | [编程开发与计算机科学实战教程](https://fanpanba.com/c/7622e2fa5c) |
+| 2026-12-06 | [公考国考省考行测申论备考合集](https://fanpanba.com/c/1da65e59de) |
+| 2026-12-06 | [macOS生产力与跨平台效率工具合集](https://fanpanba.com/c/76603325bf) |
+| 2026-12-06 | [职业资格考证备考合集（法考/CPA/教资/软考）](https://fanpanba.com/c/27cdd9aecd) |
+| 2026-12-06 | [2026-12-02 热门电子书单合集](https://fanpanba.com/c/111e3de8fe) |
+| 2026-12-06 | [2026-12-03 高频学习备考资料清单](https://fanpanba.com/c/506d74b9b4) |
+| 2026-12-06 | [英语四六级雅思托福提分资料包](https://fanpanba.com/c/5fa4074d61) |
+| 2026-12-06 | [2026-12-05 高频学习备考资料清单](https://fanpanba.com/c/f6d19ebf28) |
+<!-- DAILY-FEED:END -->
 
 ---
 
