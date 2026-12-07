@@ -35,8 +35,8 @@
 | **公考编考** | [fanpanba.com/topic/gongkao](https://fanpanba.com/topic/gongkao) | 国考、省考、事业单位、行测、申论、时政热点与模考套卷 |
 | **职业考证** | [fanpanba.com/topic/certs](https://fanpanba.com/topic/certs) | 英语四六级、雅思托福、教资、法考、CPA、中级会计、一建二建、软考 |
 | **中小学与高考** | [fanpanba.com/topic/k12](https://fanpanba.com/topic/k12) | 电子课本、高考一轮二轮复习、中考专题、数理化生与英语词汇听力 |
-| **编程与开发** | [fanpanba.com/topic/coding](https://fanpanba.com/topic/coding) | Python、Java、C/C++、前端、Linux、数据库、嵌入式、算法与系统架构 |
-| **AI 与大模型** | [fanpanba.com/topic/ai](https://fanpanba.com/topic/ai) | DeepSeek、Prompt 提示词、Agent 智能体、机器学习、ComfyUI 与 AI 办公 |
+| **编程与开发** | [fanpanba.com/topic/programming](https://fanpanba.com/topic/programming) | Python、Java、C/C++、前端、Linux、数据库、嵌入式、算法与系统架构 |
+| **AI 与大模型** | [fanpanba.com/topic/ai-learning](https://fanpanba.com/topic/ai-learning) | DeepSeek、Prompt 提示词、Agent 智能体、机器学习、ComfyUI 与 AI 办公 |
 | **电子书与深度阅读** | [fanpanba.com/topic/ebooks](https://fanpanba.com/topic/ebooks) | 社科历史、经管心理学、中外经典文学、EPUB / PDF / MOBI 电子书单 |
 | **办公模板与效率工具** | [fanpanba.com/topic/tools](https://fanpanba.com/topic/tools) | PPT / Excel / 简历模板、设计素材、WPS / Xmind / macOS 效率工具指南 |
 
