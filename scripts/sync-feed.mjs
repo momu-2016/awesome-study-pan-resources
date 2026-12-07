@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * Daily automated growth sync for `momu-2016/awesome-study-pan-resources`:
+ * Daily automated domestic & Bing growth sync for `momu-2016/awesome-study-pan-resources`:
  * 1. Pulls `https://fanpanba.com/feed.xml` (top 12 verified study collections & hot searches)
  * 2. Updates `<!-- DAILY-FEED:START --> ... <!-- DAILY-FEED:END -->` inside `README.md`
- * 3. Pings Google WebSub Hub & IndexNow (`api.indexnow.org`) with core + latest URLs
- * 4. Optional Bluesky / Mastodon crosspost when respective official API secrets exist
+ * 3. Pings IndexNow (`api.indexnow.org` & `www.bing.com/indexnow` for Bing CN) + WebSub
+ * 4. Optional Baidu Push (`BAIDU_PUSH_URL` secret) when configured
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -24,7 +24,6 @@ const END_MARKER = '<!-- DAILY-FEED:END -->';
 
 const CORE_URLS = [
   `${PUBLIC_ORIGIN}/`,
-  `${PUBLIC_ORIGIN}/en`,
   `${PUBLIC_ORIGIN}/topics`,
   `${PUBLIC_ORIGIN}/about`,
   `${PUBLIC_ORIGIN}/topic/kaoyan`,
@@ -96,91 +95,47 @@ async function pingWebSub() {
   }
 }
 
-async function pingIndexNow(urls) {
-  const uniqueUrls = Array.from(new Set(urls)).slice(0, 100);
-  if (uniqueUrls.length === 0) return;
+async function pingIndexNowEndpoint(endpoint, label, urls) {
   try {
-    const res = await fetch('https://api.indexnow.org/indexnow', {
+    const res = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
       body: JSON.stringify({
         host: PUBLIC_HOST,
         key: INDEXNOW_KEY,
         keyLocation: `${PUBLIC_ORIGIN}/${INDEXNOW_KEY}.txt`,
-        urlList: uniqueUrls,
+        urlList: urls,
       }),
       signal: AbortSignal.timeout(10_000),
     });
-    console.log(`[sync] IndexNow ping (${uniqueUrls.length} URLs): HTTP ${res.status}`);
+    console.log(`[sync] IndexNow ${label} (${urls.length} URLs): HTTP ${res.status}`);
   } catch (err) {
-    console.warn(`[sync] IndexNow ping skipped: ${err.message}`);
+    console.warn(`[sync] IndexNow ${label} skipped: ${err.message}`);
   }
 }
 
-async function maybeCrosspost(items, today) {
-  if (items.length === 0) return;
-  const top = items[0];
-  const postText = `今日学习资料索引更新（${today}）：「${top.title}」等 ${items.length} 条精选学习方向，支持多网盘聚合与单盘筛选 👉 ${top.link}`;
-
-  const bskyHandle = (process.env.BLUESKY_HANDLE || '').trim();
-  const bskyPass = (process.env.BLUESKY_APP_PASSWORD || '').trim();
-  if (bskyHandle && bskyPass) {
-    try {
-      const authRes = await fetch('https://bsky.social/xrpc/com.atproto.server.createSession', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ identifier: bskyHandle, password: bskyPass }),
-        signal: AbortSignal.timeout(10_000),
-      });
-      if (authRes.ok) {
-        const session = await authRes.json();
-        const postRes = await fetch('https://bsky.social/xrpc/com.atproto.repo.createRecord', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${session.accessJwt}`,
-          },
-          body: JSON.stringify({
-            repo: session.did,
-            collection: 'app.bsky.feed.post',
-            record: {
-              $type: 'app.bsky.feed.post',
-              text: postText,
-              createdAt: new Date().toISOString(),
-            },
-          }),
-          signal: AbortSignal.timeout(10_000),
-        });
-        console.log(`[sync] Bluesky crosspost: HTTP ${postRes.status}`);
-      }
-    } catch (err) {
-      console.warn(`[sync] Bluesky crosspost skipped: ${err.message}`);
-    }
-  }
-
-  const mastoBase = (process.env.MASTODON_INSTANCE || '').trim().replace(/\/+$/, '');
-  const mastoToken = (process.env.MASTODON_TOKEN || '').trim();
-  if (mastoBase && mastoToken) {
-    try {
-      const mRes = await fetch(`${mastoBase}/api/v1/statuses`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${mastoToken}`,
-        },
-        body: JSON.stringify({ status: postText, visibility: 'public' }),
-        signal: AbortSignal.timeout(10_000),
-      });
-      console.log(`[sync] Mastodon crosspost: HTTP ${mRes.status}`);
-    } catch (err) {
-      console.warn(`[sync] Mastodon crosspost skipped: ${err.message}`);
-    }
+async function pingBaiduIfConfigured(urls) {
+  const pushUrl = (process.env.BAIDU_PUSH_URL || '').trim();
+  if (!pushUrl) return;
+  const payload = Array.from(new Set(urls)).slice(0, 10).join('\n');
+  if (!payload) return;
+  try {
+    const res = await fetch(pushUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: payload,
+      signal: AbortSignal.timeout(10_000),
+    });
+    const text = await res.text();
+    console.log(`[sync] Baidu Push: HTTP ${res.status} ${text.slice(0, 160)}`);
+  } catch (err) {
+    console.warn(`[sync] Baidu Push skipped: ${err.message}`);
   }
 }
 
 async function main() {
   const feedRes = await fetch(FEED_URL, {
-    headers: { 'User-Agent': 'FanPanBa-AwesomeSync/1.0 (+https://github.com/momu-2016/awesome-study-pan-resources)' },
+    headers: { 'User-Agent': 'FanPanBa-AwesomeSync/2.0 (+https://github.com/momu-2016/awesome-study-pan-resources)' },
     signal: AbortSignal.timeout(15_000),
   });
   if (!feedRes.ok) {
@@ -224,10 +179,12 @@ async function main() {
     console.log('[sync] README.md already up to date.');
   }
 
+  const uniqueUrls = Array.from(new Set([...CORE_URLS, ...items.map((i) => i.link)])).slice(0, 100);
   await Promise.all([
     pingWebSub(),
-    pingIndexNow([...CORE_URLS, ...items.map((i) => i.link)]),
-    maybeCrosspost(items, today),
+    pingIndexNowEndpoint('https://api.indexnow.org/indexnow', 'api.indexnow.org', uniqueUrls),
+    pingIndexNowEndpoint('https://www.bing.com/indexnow', 'bing.com/indexnow', uniqueUrls),
+    pingBaiduIfConfigured(items.map((i) => i.link)),
   ]);
 }
 

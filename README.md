@@ -76,13 +76,13 @@
 
 ---
 
-## 5. 订阅、规范与版权声明
+## 5. 国内免梯子快捷入口、订阅与合规声明
 
-- **RSS 更新订阅**：[`https://fanpanba.com/feed.xml`](https://fanpanba.com/feed.xml)
-- **远程 MCP 只读接口**：[`https://fanpanba.com/mcp`](https://fanpanba.com/mcp)（支持 Claude / Cursor / Windsurf 等 MCP 客户端接入只读学习资源检索与专题目录）
-- **Telegram 学习助手与自动更新频道**：[@fanpanba_study_bot](https://t.me/fanpanba_study_bot)（支持私聊 `/s 关键词` 与任意聊天内联搜词）
-- **AI / LLM 站点索引说明**：[`https://fanpanba.com/llms.txt`](https://fanpanba.com/llms.txt)
-- **英文简介页（English Overview）**：[`https://fanpanba.com/en`](https://fanpanba.com/en)
+- **Web 端极速直达**：[`https://fanpanba.com/`](https://fanpanba.com/)（全盘聚合检索与夸克 / UC / 百度 / 迅雷单盘切换）
+- **八大常青学习专题**：[`https://fanpanba.com/topics`](https://fanpanba.com/topics)（考研、公考、考证、中小学高考、编程、AI、电子书、工具）
+- **配套离线微信小程序**：微信搜一搜 **「轻效文本工具箱」**（免登录免费使用，纯本地离线处理多图转 PDF、合并提取、证件水印与文本清洗）
+- **桌面快捷与浏览器脚本**：支持 Edge 浏览器扩展、脚本猫（ScriptCat）划词快搜脚本与 uTools 插件呼出直搜
+- **RSS 更新订阅**：[`https://fanpanba.com/feed.xml`](https://fanpanba.com/feed.xml) · **AI 检索说明**：[`https://fanpanba.com/llms.txt`](https://fanpanba.com/llms.txt)
 - **合规与侵权快速处理**：翻盘吧仅索引公开网盘分享信息，不存储、不托管任何第三方文件。如权利人发现涉及侵权的公开索引记录，可通过 [`https://fanpanba.com/takedown`](https://fanpanba.com/takedown) 提交核验与快速屏蔽申请。
 
 ---

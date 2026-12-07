@@ -1,4 +1,4 @@
-name: Daily Feed & SEO Index Sync
+name: Daily Feed & Domestic SEO Sync
 
 on:
   schedule:
@@ -14,18 +14,17 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Sync fanpanba RSS & ping WebSub / IndexNow
+      - name: Sync fanpanba RSS & ping Bing CN / IndexNow / Baidu
         env:
-          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
-          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
-          MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
-          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+          BAIDU_PUSH_URL: ${{ secrets.BAIDU_PUSH_URL }}
         run: node scripts/sync-feed.mjs
 
       - name: Commit updated README if changed
@@ -39,3 +38,17 @@ jobs:
           else
             echo "No README changes to commit."
           fi
+
+      - name: Mirror to Gitee (when GITEE_PUSH_URL secret is configured)
+        if: ${{ secrets.GITEE_PUSH_URL != '' }}
+        env:
+          GITEE_PUSH_URL: ${{ secrets.GITEE_PUSH_URL }}
+        run: |
+          git push --force "$GITEE_PUSH_URL" HEAD:main
+
+      - name: Mirror to GitCode (when GITCODE_PUSH_URL secret is configured)
+        if: ${{ secrets.GITCODE_PUSH_URL != '' }}
+        env:
+          GITCODE_PUSH_URL: ${{ secrets.GITCODE_PUSH_URL }}
+        run: |
+          git push --force "$GITCODE_PUSH_URL" HEAD:main
