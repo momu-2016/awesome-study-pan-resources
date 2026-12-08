@@ -93,7 +93,7 @@
 ## 6. 每日自动同步更新（GitHub Actions）
 
 <!-- DAILY-FEED:START -->
-> 最近自动同步日期：**2026-12-07（UTC+8）** · 数据源：[`fanpanba.com/feed.xml`](https://fanpanba.com/feed.xml)
+> 最近自动同步日期：**2026-12-08（UTC+8）** · 数据源：[`fanpanba.com/feed.xml`](https://fanpanba.com/feed.xml)
 
 | 更新日期 | 近期验活合集与高频学习词入口 |
 | :--- | :--- |
