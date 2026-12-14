@@ -93,10 +93,11 @@
 ## 6. 每日自动同步更新（GitHub Actions）
 
 <!-- DAILY-FEED:START -->
-> 最近自动同步日期：**2026-12-13（UTC+8）** · 数据源：[`fanpanba.com/feed.xml`](https://fanpanba.com/feed.xml)
+> 最近自动同步日期：**2026-12-14（UTC+8）** · 数据源：[`fanpanba.com/feed.xml`](https://fanpanba.com/feed.xml)
 
 | 更新日期 | 近期验活合集与高频学习词入口 |
 | :--- | :--- |
+| 2026-12-14 | [2026-12-14 高频学习备考资料清单](https://fanpanba.com/c/7779437cc5) |
 | 2026-12-13 | [2026-12-13 高频学习备考资料清单](https://fanpanba.com/c/94ea5235f4) |
 | 2026-12-12 | [2026-12-12 高频学习备考资料清单](https://fanpanba.com/c/73a4c1679b) |
 | 2026-12-09 | [2026-12-09 高频学习备考资料清单](https://fanpanba.com/c/fbeed58bb2) |
@@ -108,7 +109,6 @@
 | 2026-12-06 | [公考国考省考行测申论备考合集](https://fanpanba.com/c/1da65e59de) |
 | 2026-12-06 | [macOS生产力与跨平台效率工具合集](https://fanpanba.com/c/76603325bf) |
 | 2026-12-06 | [职业资格考证备考合集（法考/CPA/教资/软考）](https://fanpanba.com/c/27cdd9aecd) |
-| 2026-12-06 | [2026-12-02 热门电子书单合集](https://fanpanba.com/c/111e3de8fe) |
 <!-- DAILY-FEED:END -->
 
 ---
