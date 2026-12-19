@@ -93,10 +93,11 @@
 ## 6. 每日自动同步更新（GitHub Actions）
 
 <!-- DAILY-FEED:START -->
-> 最近自动同步日期：**2026-12-18（UTC+8）** · 数据源：[`fanpanba.com/feed.xml`](https://fanpanba.com/feed.xml)
+> 最近自动同步日期：**2026-12-19（UTC+8）** · 数据源：[`fanpanba.com/feed.xml`](https://fanpanba.com/feed.xml)
 
 | 更新日期 | 近期验活合集与高频学习词入口 |
 | :--- | :--- |
+| 2026-12-19 | [2026-12-19 热门电子书单合集](https://fanpanba.com/c/8890b5a329) |
 | 2026-12-18 | [2026-12-18 热门电子书单合集](https://fanpanba.com/c/8cfae089f0) |
 | 2026-12-17 | [2026-12-17 高频学习备考资料清单](https://fanpanba.com/c/180dbe7723) |
 | 2026-12-14 | [2026-12-14 高频学习备考资料清单](https://fanpanba.com/c/7779437cc5) |
@@ -108,7 +109,6 @@
 | 2026-12-06 | [豆瓣高分社科历史与人物传记电子书单](https://fanpanba.com/c/189eb46bfb) |
 | 2026-12-06 | [经管商业投资与心理学经典书单](https://fanpanba.com/c/c935625912) |
 | 2026-12-06 | [编程开发与计算机科学实战教程](https://fanpanba.com/c/7622e2fa5c) |
-| 2026-12-06 | [公考国考省考行测申论备考合集](https://fanpanba.com/c/1da65e59de) |
 <!-- DAILY-FEED:END -->
 
 ---
