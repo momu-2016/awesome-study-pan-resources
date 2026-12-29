@@ -93,10 +93,11 @@
 ## 6. 每日自动同步更新（GitHub Actions）
 
 <!-- DAILY-FEED:START -->
-> 最近自动同步日期：**2026-12-28（UTC+8）** · 数据源：[`fanpanba.com/feed.xml`](https://fanpanba.com/feed.xml)
+> 最近自动同步日期：**2026-12-29（UTC+8）** · 数据源：[`fanpanba.com/feed.xml`](https://fanpanba.com/feed.xml)
 
 | 更新日期 | 近期验活合集与高频学习词入口 |
 | :--- | :--- |
+| 2026-12-29 | [2026-12-29 高频学习备考资料清单](https://fanpanba.com/c/da2b801ee4) |
 | 2026-12-28 | [2026-12-28 高频学习备考资料清单](https://fanpanba.com/c/156a092f0a) |
 | 2026-12-27 | [2026-12-27 高频学习备考资料清单](https://fanpanba.com/c/0e54389a07) |
 | 2026-12-26 | [2026-12-26 高频学习备考资料清单](https://fanpanba.com/c/c1fde65546) |
@@ -108,7 +109,6 @@
 | 2026-12-18 | [2026-12-18 热门电子书单合集](https://fanpanba.com/c/8cfae089f0) |
 | 2026-12-17 | [2026-12-17 高频学习备考资料清单](https://fanpanba.com/c/180dbe7723) |
 | 2026-12-14 | [2026-12-14 高频学习备考资料清单](https://fanpanba.com/c/7779437cc5) |
-| 2026-12-13 | [2026-12-13 高频学习备考资料清单](https://fanpanba.com/c/94ea5235f4) |
 <!-- DAILY-FEED:END -->
 
 ---
